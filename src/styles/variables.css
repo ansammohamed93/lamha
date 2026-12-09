@@ -1,0 +1,40 @@
+:root {
+  --paper: #f4f0ea;
+  --paper-2: #eae4db;
+  --ink: #16130f;
+  --ink-soft: #4d463d;
+  --ink-faint: #8a8175;
+  --line: rgba(22, 19, 15, 0.16);
+  --line-2: rgba(22, 19, 15, 0.34);
+  --blush: #c96f6a;
+  --on-blush: #fff8f4;
+  --stamp: var(--blush);
+  --on-stamp: var(--on-blush);
+  --block: #16130f;
+  --on-block: #f4f0ea;
+  --line-on-block: rgba(244, 240, 234, 0.22);
+  --font-display: "Aref Ruqaa", Georgia, serif;
+  --font-text: "Rubik", system-ui, -apple-system, sans-serif;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+[data-theme="dark"] {
+  --paper: #121110;
+  --paper-2: #1c1a17;
+  --ink: #f2ede5;
+  --ink-soft: #c3bbb0;
+  --ink-faint: #8d857a;
+  --line: rgba(242, 237, 229, 0.16);
+  --line-2: rgba(242, 237, 229, 0.34);
+  --blush: #e2908b;
+  --on-blush: #1a1512;
+  --stamp: var(--blush);
+  --on-stamp: var(--on-blush);
+  --block: #f2ede5;
+  --on-block: #121110;
+  --line-on-block: rgba(18, 17, 16, 0.2);
+}
+
+:root {
+  --radius: 0px;
+}
