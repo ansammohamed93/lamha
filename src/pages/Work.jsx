@@ -20,11 +20,15 @@ export default function Work() {
               <div className="frameCard__stage">
                 <span className="frameCard__corner frameCard__corner--tl" aria-hidden="true" />
                 <span className="frameCard__corner frameCard__corner--br" aria-hidden="true" />
-                <div>
+                <span className="frameCard__ghost" aria-hidden="true">
+                  {f.no}
+                </span>
+                <div className="frameCard__plate">
                   <p className="frameCard__no">
                     {t.home.counter} {f.no}
                   </p>
                   <p className="frameCard__title">{f.title}</p>
+                  <span className="frameCard__rule" aria-hidden="true" />
                 </div>
               </div>
               <p className="frameCard__meta">
