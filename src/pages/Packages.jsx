@@ -17,7 +17,7 @@ export default function Packages() {
         <div className="packages">
           {p.items.map((item) => (
             <article key={item.id} className={item.popular ? "pack pack--popular" : "pack"}>
-              {item.popular ? <p className="pack__flag">{p.popular}</p> : null}
+              <p className="pack__flag">{item.popular ? p.popular : ""}</p>
               <h2 className="pack__name">{item.name}</h2>
               <p className="pack__price">
                 <Price value={item.price} currency={t.common.currency} />
