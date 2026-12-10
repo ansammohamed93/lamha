@@ -14,11 +14,9 @@ export default function Viewfinder({ frame, total, hud, labels, onShutter }) {
         <span className="finder__corner finder__corner--tr" aria-hidden="true" />
         <span className="finder__corner finder__corner--bl" aria-hidden="true" />
         <span className="finder__corner finder__corner--br" aria-hidden="true" />
-        <span className="finder__ghost" aria-hidden="true">
-          {frame.no}
-        </span>
         <div className="finder__caption">
           <p className="finder__title">{frame.title}</p>
+          <span className="finder__rule" aria-hidden="true" />
           <p className="finder__captionText">{frame.caption}</p>
           <p className="finder__meta">
             {frame.couple} · {frame.date}
