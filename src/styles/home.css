@@ -245,3 +245,52 @@
     animation: none;
   }
 }
+
+/* One line from the packages page, set large. */
+.statement {
+  padding-block: clamp(42px, 7vw, 92px);
+  border-block-start: 1px solid var(--line);
+}
+
+.statement__line {
+  max-width: 26ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 3.2vw, 2.4rem);
+  line-height: 1.75;
+}
+
+/* What a booking covers: a thin two column list. */
+.covers {
+  padding-block: 0 clamp(40px, 6vw, 82px);
+}
+
+.covers__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 3vw, 34px) clamp(24px, 4vw, 56px);
+  margin: clamp(16px, 2.6vw, 26px) 0 0;
+}
+
+.covers__item {
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--line);
+}
+
+.covers__item dt {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  line-height: 1.55;
+}
+
+.covers__item dd {
+  margin: 6px 0 0;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 700px) {
+  .covers__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

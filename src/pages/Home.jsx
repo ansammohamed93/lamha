@@ -7,6 +7,8 @@ import "../styles/home.css";
 export default function Home() {
   const { t } = useLang();
   const h = t.home;
+  const pk = t.packages;
+  const sv = t.services;
   const roll = t.roll;
   const [active, setActive] = useState(0);
   const frame = roll[active];
@@ -14,6 +16,7 @@ export default function Home() {
   const next = () => setActive((i) => (i + 1) % roll.length);
 
   return (
+    <>
     <section className="hero">
       <div className="container">
         <p className="hero__eyebrow">{h.eyebrow}</p>
@@ -50,5 +53,26 @@ export default function Home() {
         </div>
       </div>
     </section>
+
+    <section className="statement">
+      <div className="container">
+        <p className="statement__line">{pk.text}</p>
+      </div>
+    </section>
+
+    <section className="covers">
+      <div className="container">
+        <p className="eyebrow">{sv.eyebrow}</p>
+        <dl className="covers__list">
+          {sv.items.map((s) => (
+            <div className="covers__item" key={s.title}>
+              <dt>{s.title}</dt>
+              <dd>{s.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+    </>
   );
 }
