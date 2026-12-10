@@ -3,9 +3,14 @@ import { Link } from "react-router-dom";
 import Viewfinder from "../components/Viewfinder.jsx";
 import { useLang } from "../hooks/useLang.jsx";
 import "../styles/home.css";
+import LightHero from "../hero/LightHero.jsx";
+import { site } from "../hero/lamha.js";
+import { useTheme } from "../hooks/useTheme.jsx";
+import "../hero/lamha.css";
 
 export default function Home() {
-  const { t } = useLang();
+  const { t, dir } = useLang();
+  const { isDark } = useTheme();
   const h = t.home;
   const pk = t.packages;
   const sv = t.services;
@@ -17,15 +22,20 @@ export default function Home() {
 
   return (
     <>
-    <section className="hero">
-      <div className="container">
+    <LightHero site={site} dark={isDark} rtl={dir === "rtl"}>
         <p className="hero__eyebrow">{h.eyebrow}</p>
-        <h1 className="hero__title">
-          {h.title}
-          <em>{h.accent}</em>
-        </h1>
+        <h1 className="hero__title">{h.title}<em>{h.accent}</em></h1>
         <p className="hero__text">{h.text}</p>
-
+        <div className="hero__actions">
+          <Link className="btn btn--solid" to="/packages">
+            {h.primary}
+          </Link>
+          <a className="link" href={t.site.whatsapp} target="_blank" rel="noopener noreferrer">
+            {h.secondary}
+          </a>
+        </div>
+    </LightHero>
+    <section className="container">
         <Viewfinder key={frame.id} frame={frame} total={roll.length} hud={h.hud} labels={h} onShutter={next} />
 
         <div className="roll" role="tablist" aria-label={h.rollLabel}>
@@ -43,15 +53,6 @@ export default function Home() {
           ))}
         </div>
 
-        <div className="hero__actions">
-          <Link className="btn btn--solid" to="/packages">
-            {h.primary}
-          </Link>
-          <a className="link" href={t.site.whatsapp} target="_blank" rel="noopener noreferrer">
-            {h.secondary}
-          </a>
-        </div>
-      </div>
     </section>
 
     <section className="statement">
