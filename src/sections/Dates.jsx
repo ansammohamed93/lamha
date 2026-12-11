@@ -2,7 +2,7 @@ import Reveal from "../motion/Reveal.jsx";
 import { useLang } from "../hooks/useLang.jsx";
 import "../styles/sections.css";
 
-// تقويم ٢٠٢٧: الشهور الستة الأولى، والأيام المفتوحة معلّمة.
+// تقويم 2027: الشهور الستة الأولى، والأيام المفتوحة معلّمة.
 // الأيام محسوبة من رقم الشهر عشان تفضل ثابتة، ومفيش أي طلب خارجي.
 const DAYS = [30, 31, 31, 30, 31, 31];
 const openFor = (month) => {

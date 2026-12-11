@@ -41,7 +41,7 @@
   place-items: center;
   width: 100%;
 }
-/* الإطار بيتحول مع السكرول: ٤:٥ ← ١:١ ← ١٦:٩ */
+/* الإطار بيتحول مع السكرول: 4:5 ← 1:1 ← 16:9 */
 .framelab__frame {
   margin: 0;
   height: min(46vh, 380px);

@@ -3,7 +3,7 @@ import { FRAME_PHOTO } from "../content/photos.js";
 import { useLang } from "../hooks/useLang.jsx";
 import "../styles/sections.css";
 
-// الكادر: صورة واحدة، وإطارها بيتحول من ٤:٥ لبورتريه، لمربع، لسينمائي.
+// الكادر: صورة واحدة، وإطارها بيتحول من 4:5 لبورتريه، لمربع، لسينمائي.
 // الكادر بيكبر مع السكرول، والاسم اللي تحت بيتغيّر معاه.
 export default function FrameLab() {
   const { t } = useLang();
