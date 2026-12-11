@@ -12,10 +12,6 @@ const openFor = (month) => {
   );
 };
 
-// أقرب ميعاد مفتوح: أول يوم مفتوح في أول شهر. التقويم لـ 2027، فمفيش
-// "النهاردة" جواه، وبنعلّم أقرب ميعاد بدل ما نخترع يوم.
-const NEXT = { month: 0, day: openFor(0)[0] };
-
 export default function Dates() {
   const { t } = useLang();
   const d = t.dates;
@@ -38,13 +34,7 @@ export default function Dates() {
                   const day = index + 1;
                   const open = openFor(month).includes(day);
                   return (
-                    <li
-                      className={
-                        (open ? "is-open" : "") +
-                        (month === NEXT.month && day === NEXT.day ? " is-next" : "")
-                      }
-                      key={day}
-                    >
+                    <li className={open ? "is-open" : ""} key={day}>
                       {day}
                     </li>
                   );
