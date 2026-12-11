@@ -1,26 +1,72 @@
+import { Link } from "react-router-dom";
 import { useLang } from "../hooks/useLang.jsx";
+import { site } from "../content/site.js";
 import Contacts from "./Contacts.jsx";
+import "../styles/footer.css";
 
 export default function Footer() {
-  const { t } = useLang();
+  const { t, isAr } = useLang();
+  const f = t.footer;
+  const year = new Date().getFullYear();
+
   return (
     <footer className="footer">
-      <div className="container footer__inner">
-        <div className="footer__brand">
-          <p className="footer__name">{t.common.brand}</p>
-          <p className="footer__suffix">{t.common.suffix}</p>
+      <div className="container">
+        <div className="footer__top">
+          <Link to="/" className="footer__brand">
+            {t.common.name}
+          </Link>
+          <p className="footer__blurb">{f.blurb}</p>
         </div>
-        <p className="footer__about">{t.footer.about}</p>
-        <div className="footer__side">
-          <p className="footer__city">{t.common.city}</p>
-          <Contacts tone="onink" />
+
+        <div className="footer__grid">
+          <div className="footer__col">
+            <h3>{f.linksTitle}</h3>
+            <ul>
+              <li>
+                <Link to="/work">{t.nav.work}</Link>
+              </li>
+              <li>
+                <Link to="/packages">{t.nav.packages}</Link>
+              </li>
+              <li>
+                <Link to="/studio">{t.nav.studio}</Link>
+              </li>
+              <li>
+                <Link to="/contact">{t.nav.contact}</Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="footer__col">
+            <h3>{f.contactTitle}</h3>
+            <ul>
+              <li>
+                <span>{isAr ? site.addressAr : site.addressEn}</span>
+              </li>
+              <li>
+                <Contacts />
+              </li>
+            </ul>
+          </div>
+
+          <div className="footer__col">
+            <h3>{f.hoursTitle}</h3>
+            <ul>
+              {(isAr ? site.hoursAr : site.hoursEn).map((line) => (
+                <li key={line}>
+                  <span>{line}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-      </div>
-      <div className="container footer__bottom">
-        <span>
-          © {new Date().getFullYear()} {t.common.brand}. {t.footer.rights}
-        </span>
-        <span className="footer__credit">تصميم وتطوير: Ansam Mohamed</span>
+
+        <div className="footer__bottom">
+          <span>
+            © {year} {t.common.name}. {f.rights}
+          </span>
+        </div>
       </div>
     </footer>
   );

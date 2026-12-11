@@ -10,27 +10,33 @@ html {
 
 body {
   margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-text);
+  font-family: var(--font-body);
   font-size: 16px;
-  line-height: 1.75;
-  font-weight: 300;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 h1,
 h2,
-h3 {
-  margin: 0;
+h3,
+h4 {
   font-family: var(--font-display);
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0;
+  letter-spacing: -.01em;
+  margin: 0;
+  line-height: 1.15;
 }
 
 p {
   margin: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
 }
 
 a {
@@ -43,142 +49,202 @@ button {
   color: inherit;
   background: none;
   border: 0;
-  padding: 0;
   cursor: pointer;
 }
 
-img {
-  display: block;
-  max-width: 100%;
-}
-
 ul,
-ol,
-dl,
-dd {
+ol {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-:focus-visible {
-  outline: 2px solid var(--stamp);
-  outline-offset: 3px;
+::selection {
+  background: var(--rose);
+  color: var(--on-rose);
 }
 
-.container {
-  width: 100%;
-  max-width: 1160px;
-  margin-inline: auto;
-  padding-inline: clamp(20px, 5vw, 56px);
+:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 3px;
 }
 
 .skip {
   position: absolute;
   inset-inline-start: -9999px;
-  top: 0;
-  z-index: 40;
-  background: var(--ink);
-  color: var(--paper);
+  top: 8px;
+  z-index: 99;
   padding: 10px 16px;
+  background: var(--ink);
+  color: var(--on-ink);
+  border-radius: var(--radius);
 }
-
 .skip:focus {
   inset-inline-start: 12px;
-  top: 12px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: clamp(64px, 8vw, 128px);
+}
+
+.section--tight {
+  padding-block: clamp(40px, 5vw, 72px);
 }
 
 .eyebrow {
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .14em;
   text-transform: uppercase;
-  color: var(--ink-faint);
+  color: var(--muted);
+}
+.eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 2px;
+  background: var(--rose);
+}
+
+.section__head {
+  display: grid;
+  gap: 14px;
+  max-width: 44ch;
+  margin-block-end: clamp(28px, 4vw, 56px);
+}
+.section__title {
+  font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+  font-weight: 800;
+}
+.section__line {
+  color: var(--muted);
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
+  max-width: 40ch;
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 46px;
-  padding-inline: 22px;
-  border: 1px solid var(--ink);
-  border-radius: var(--radius);
-  font-size: 0.86rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
+  gap: 10px;
+  padding: 14px 26px;
+  font-size: .95rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: transform .25s var(--ease), background-color .25s var(--ease), color .25s var(--ease),
+    border-color .25s var(--ease);
 }
-
-.btn--solid {
-  background: var(--stamp);
-  border-color: var(--stamp);
-  color: var(--on-stamp);
+.btn:hover {
+  transform: translateY(-2px);
 }
-
-.btn--solid:hover {
+.btn--sm {
+  padding: 9px 18px;
+  font-size: .86rem;
+}
+.btn--rose {
+  background: var(--rose);
+  color: var(--on-rose);
+}
+.btn--rose:hover {
+  background: var(--rose-deep);
+}
+.btn--ink {
   background: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
+  color: var(--on-ink);
+}
+.btn--ghost {
+  border-color: var(--line);
+  color: var(--text);
+}
+.btn--ghost.btn--light {
+  border-color: rgba(255, 255, 255, .45);
+  color: #fff;
+  backdrop-filter: blur(6px);
+}
+.btn--ghost.btn--light:hover {
+  background: rgba(255, 255, 255, .14);
 }
 
-.link {
-  display: inline-block;
-  font-size: 0.86rem;
-  font-weight: 500;
-  padding-block-end: 4px;
-  border-block-end: 1px solid var(--line-2);
-  transition: border-color 0.25s var(--ease), color 0.25s var(--ease);
-}
-
-.link:hover {
-  color: var(--stamp);
-  border-color: var(--stamp);
-}
-
-.price {
+/* سهم "اعرف أكتر": الخط بيتطوّل عند الهوفر */
+.morelink {
   display: inline-flex;
-  align-items: baseline;
-  gap: 4px;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+  align-items: center;
+  gap: 14px;
+  font-weight: 600;
+  font-size: .95rem;
+  color: var(--text);
 }
-
-.price__cur {
-  font-size: 0.78em;
-  color: var(--ink-soft);
+.morelink i {
+  display: block;
+  width: 44px;
+  height: 1px;
+  background: currentColor;
+  transition: width .3s var(--ease);
+}
+.morelink:hover i {
+  width: 76px;
+}
+[dir="rtl"] .morelink i {
+  order: -1;
 }
 
 .contacts {
   display: flex;
   gap: 10px;
-}
-
-.contacts__btn {
-  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 46px;
-  height: 46px;
-  border: 1px solid var(--line-2);
+}
+.contacts a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  color: var(--ink);
-  transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
+  border: 1px solid var(--line);
+  color: var(--text);
+  transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
+}
+.contacts a:hover {
+  background: var(--rose);
+  border-color: var(--rose);
+  color: var(--on-rose);
 }
 
-.contacts__btn:hover {
-  background: var(--stamp);
-  border-color: var(--stamp);
-  color: var(--on-stamp);
+.photo {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-2);
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.contacts--onink .contacts__btn {
-  color: var(--on-block);
-  border-color: var(--line-on-block);
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
-.contacts--onink .contacts__btn:hover {
-  background: var(--on-block);
-  color: var(--block);
-  border-color: var(--on-block);
+/* العربي مابيعرفش الكابيتال، والتتبيع بيفك الوصلات، فالتراكينج بيترجّع طبيعي
+   في أي ليبل ممكن يشيل عربي. الإنجليزي بيفضل زي ما هو. */
+html[lang="ar"] body [class] {
+  letter-spacing: normal;
+  text-transform: none;
 }
