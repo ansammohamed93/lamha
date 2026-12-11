@@ -508,8 +508,8 @@
 }
 .dates__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: clamp(16px, 2.4vw, 26px);
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: clamp(18px, 2.6vw, 30px);
 }
 .dates__month-name {
   font-size: 1.05rem;
@@ -518,21 +518,30 @@
 .dates__days {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 2px;
+  gap: 3px;
 }
 .dates__days li {
   aspect-ratio: 1;
   display: grid;
   place-items: center;
-  font-size: .68rem;
+  font-size: clamp(.78rem, .95vw, .92rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   color: var(--muted);
-  opacity: .35;
-  border-radius: 3px;
+  /* المقفول بيتعرف من شكله كمان: من غير تعبئة، وبحد خفيف. */
+  border: 1px solid color-mix(in srgb, var(--muted) 22%, transparent);
+  border-radius: 4px;
 }
 .dates__days li.is-open {
-  opacity: 1;
   color: var(--on-rose);
+  font-weight: 700;
   background: var(--rose);
+  border-color: var(--rose);
+}
+/* أقرب ميعاد: حلقة جوه الخانة، مش درجة لون. */
+.dates__days li.is-next {
+  box-shadow: inset 0 0 0 2px var(--bg-2), inset 0 0 0 4px var(--ink, #1a0d13);
+  font-weight: 800;
 }
 
 /* ===== تواصل ===== */
